@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <title>PDF Editor Pro</title>
+
+  <!-- CSS externo -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- libs -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.0/fabric.min.js"></script>
+</head>
+
+<body>
+
+  <!-- 🔝 NAVBAR -->
+  <div id="topbar">
+
+    <label class="upload-btn">
+      Upload PDF
+      <input type="file" id="upload" accept="application/pdf">
+    </label>
+
+    <button class="primary" onclick="exportPDF()">Baixar PDF</button>
+    <button class="primary" onclick="exportAsImagePDF()">Converter em imagem e Exportar como PDF</button>
+  </div>
+
+  <!-- 📐 SIDEBAR -->
+  <div id="sidebar">
+
+    <h2>Editor</h2>
+
+    <button class="primary" onclick="enableSelection()">
+      Selecionar e extrair
+    </button>
+
+    <hr>
+
+    <h3>Blocos de texto</h3>
+    <div id="textList"></div>
+
+    <br>
+    <hr>
+
+    <h3>Fonte</h3>
+    <select id="fontFamily" onchange="updateStyle()">
+      <option>Arial</option>
+      <option>Helvetica</option>
+      <option>Times New Roman</option>
+    </select>
+
+    <div class="inline-text">
+      <label>Tamanho: </label>
+      <input type="number" id="fontSize" oninput="updateStyle()" min="0" value="15">
+    </div>
+
+    <div class="inline-text">
+      <label>Espaçamento</label>
+      <input type="number" id="lineHeight" oninput="updateStyle()" min="0" step="0.1" value="1">
+    </div>
+
+    <div class="inline">
+      <label>Cor do Texto:</label>
+      <input type="color" id="textColor" value="#000000" onchange="updateStyle()">
+    </div>
+
+    <div class="row">
+      <button id="btnB" onclick="toggleBold()">Bold</button>
+      <button id="btnI" onclick="toggleItalic()">Italic</button>
+      <button id="btnU" onclick="toggleUnderline()">Underline</button>
+    </div>
+    <div class="row">
+      <button id="btnAL" onclick="setAlignLeft()">Left</button>
+      <button id="btnAC" onclick="setAlignCenter()">Center</button>
+      <button id="btnAR" onclick="setAlignRight()">Right</button>
+    </div>
+
+    <hr>
+
+    <h3>Background</h3>
+
+    <div class="inline">
+      <label>Cor de Fundo:</label>
+      <input type="color" id="backgroundColor" value="#ffffff">
+    </div>
+
+    <div class="alfa-container">
+      <!-- Barra de deslizar (Range) -->
+      <input type="range" id="bgAlfaRange" min="0" max="100" step="1" value="100">
+      <!-- Campo numérico (Original) -->
+      <input type="number" id="bgAlfa" min="0" max="100" step="1" value="100">
+      <h3>%</h3>
+    </div>
+
+    <button class="primary" onclick="applyBackground()">Aplicar Fundo</button>
+
+    <br>
+    <hr>
+    <h3>Configurações</h3>
+    <!-- <div class="inline-text">
+      <label for="empiricoY">Empírico Y</label>
+      <input type="number" id="empiricoY" min="0" max="5" step="0.01" value="1.8">
+    </div> -->
+
+    <div class="inline">
+      <button class="primary" onclick="zoomOut()">Zoom -</button>
+      <button class="primary" onclick="zoomIn()">Zoom +</button>
+    </div>
+
+  </div>
+
+
+  <!-- 🧩 CANVAS -->
+  <div id="canvas-container">
+    <canvas id="canvas"></canvas>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
