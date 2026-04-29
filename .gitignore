@@ -1,0 +1,54 @@
+# =========================
+# Node
+# =========================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+
+# =========================
+# Ambiente
+# =========================
+.env
+.env.local
+.env.*.local
+
+# =========================
+# Uploads
+# =========================
+uploads/
+*.pdf
+
+# =========================
+# Logs
+# =========================
+logs/
+*.log
+
+# =========================
+# Sistema
+# =========================
+.DS_Store
+Thumbs.db
+
+# =========================
+# VSCode
+# =========================
+# .vscode/*
+
+# (permite versionar settings se quiser)
+!.vscode/settings.json
+!.vscode/extensions.json
+
+# =========================
+# Build / cache
+# =========================
+dist/
+build/
+.cache/
+
+# =========================
+# Fonts (opcional)
+# =========================
+# fonts/
